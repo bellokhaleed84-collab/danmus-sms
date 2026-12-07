@@ -8,6 +8,11 @@ const PROVIDERS = [
     label: "Monnify",
     envKeys: ["MONNIFY_API_KEY", "MONNIFY_SECRET_KEY", "MONNIFY_CONTRACT_CODE"],
   },
+  {
+    key: "flutterwave",
+    label: "Flutterwave",
+    envKeys: ["FLW_SECRET_KEY", "FLW_SECRET_HASH"],
+  },
 ];
 
 const isConfigured = (p) => p.envKeys.every((k) => !!process.env[k]);

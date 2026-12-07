@@ -20,6 +20,8 @@ const { webhook: numberWebhook } = require("./controllers/numberController"); //
 const depositRoutes = require("./routes/depositRoutes"); // DEPOSIT
 const monnifyRoutes = require("./routes/monnifyRoutes"); // MONNIFY
 const { webhook: monnifyWebhook } = require("./controllers/monnifyController"); // MONNIFY
+const flutterwaveRoutes = require("./routes/flutterwaveRoutes"); // FLUTTERWAVE
+const { webhook: flutterwaveWebhook } = require("./controllers/flutterwaveController"); // FLUTTERWAVE
 const { generalLimiter } = require("./middleware/rateLimiter");
 
 const app = express();
@@ -67,6 +69,13 @@ app.post(
   monnifyWebhook
 );
 
+// FLUTTERWAVE: webhook uses the same raw-body pattern (checked by verif-hash header)
+app.post(
+  "/api/flutterwave/webhook",
+  express.raw({ type: "*/*", limit: "1mb" }),
+  flutterwaveWebhook
+);
+
 // NUMBERS: Telnyx webhook also needs the RAW body (Ed25519 signature)
 app.post(
   "/api/numbers/webhook",
@@ -108,5 +117,6 @@ app.use("/api/squad", squadRoutes); // SQUAD (edit 3)
 app.use("/api/numbers", numberRoutes); // NUMBERS
 app.use("/api/deposit", depositRoutes); // DEPOSIT
 app.use("/api/monnify", monnifyRoutes); // MONNIFY
+app.use("/api/flutterwave", flutterwaveRoutes); // FLUTTERWAVE
 
 module.exports = app;

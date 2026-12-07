@@ -5,7 +5,7 @@ const paymentSettingsSchema = new mongoose.Schema(
     key: { type: String, default: "global", unique: true },
     activeProvider: {
       type: String,
-      enum: ["paystack", "squad", "monnify"],
+      enum: ["paystack", "squad", "monnify", "flutterwave"],
       default: "squad",
     },
     depositsEnabled: { type: Boolean, default: true },

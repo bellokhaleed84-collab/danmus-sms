@@ -11,10 +11,18 @@ function Verify() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // Flutterwave adds status=cancelled when the customer backs out.
+    if (params.get("status") === "cancelled") {
+      setMsg("Payment was cancelled, so no wallet credit was added.");
+      setDone(true);
+      return;
+    }
+
     const ref =
       params.get("paymentReference") ||
       params.get("reference") ||
       params.get("transaction_ref") ||
+      params.get("tx_ref") ||
       params.get("trxref") ||
       sessionStorage.getItem("deposit_ref") ||
       sessionStorage.getItem("squad_ref");
@@ -24,8 +32,12 @@ function Verify() {
       return;
     }
 
-    // Monnify references start with DMN-, Squad references with DSQ-.
-    const base = ref.startsWith("DMN-") ? "/monnify/verify/" : "/squad/verify/";
+    // Monnify references start with DMN-, Flutterwave with FLW-, Squad with DSQ-.
+    const base = ref.startsWith("DMN-")
+      ? "/monnify/verify/"
+      : ref.startsWith("FLW-")
+      ? "/flutterwave/verify/"
+      : "/squad/verify/";
 
     let tries = 0;
     const run = async () => {
